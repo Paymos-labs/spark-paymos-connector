@@ -1,0 +1,8 @@
+include LICENSE
+include README.md
+include CHANGELOG.md
+include SECURITY.md
+include pyproject.toml
+include src/spark_paymos/py.typed
+include tests/fixtures/contract.json
+recursive-include tests *.py

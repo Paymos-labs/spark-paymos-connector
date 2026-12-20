@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test-standalone:
+    name: Pure-Python Core (${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install zero-dependency package and dev tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Lint with pyflakes
+        run: pyflakes src/spark_paymos tests
+
+      - name: Run standalone pytest suite (without PySpark)
+        run: pytest -W error -v -m "not pyspark"
+
+      - name: Build sdist and wheel
+        run: python -m build
+
+      - name: Validate distribution metadata with twine
+        run: twine check --strict dist/*
+
+  test-spark:
+    name: Apache Spark 4.0 PySpark E2E (Python 3.12 + Temurin 17)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Temurin JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install package with PySpark 4.0 and dev tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[spark,dev]"
+
+      - name: Run full test suite including live Spark 4.0 local[2] E2E
+        run: pytest -W error -v
