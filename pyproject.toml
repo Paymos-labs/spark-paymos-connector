@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "spark-paymos-connector"
-version = "1.0.0"
+version = "1.0.1"
 description = "Apache Spark 4.0 Python DataSource API, Structured Streaming deposit watermark reader, and DataFrame webhook verifier for the Paymos Merchant API v1"
 readme = "README.md"
 license = "MIT"

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from decimal import Decimal
+import re
 import subprocess
 import sys
 
@@ -55,8 +56,8 @@ from spark_paymos.signer import (
 
 
 def test_top_level_package_and_pure_modules_do_not_require_pyspark() -> None:
-    assert spark_paymos.__version__ == "1.0.0"
-    assert USER_AGENT == "paymos-spark/1.0.0"
+    assert re.fullmatch(r"\d+\.\d+\.\d+", spark_paymos.__version__)
+    assert USER_AGENT == f"paymos-spark/{spark_paymos.__version__}"
     assert spark_paymos.API_BASE_URL == "https://api.paymos.io"
 
     code = (
@@ -65,7 +66,7 @@ def test_top_level_package_and_pure_modules_do_not_require_pyspark() -> None:
         "sys.modules['pyspark.sql'] = None; "
         "sys.modules['pyspark.sql.datasource'] = None; "
         "import spark_paymos as sp; "
-        "assert sp.__version__ == '1.0.0'; "
+        f"assert sp.__version__ == {spark_paymos.__version__!r}; "
         "assert 'spark_paymos.datasource' not in sys.modules; "
         "assert 'spark_paymos.udfs' not in sys.modules; "
         "from spark_paymos import catalog, signer, webhook, problem, redactor, transport, schemas; "

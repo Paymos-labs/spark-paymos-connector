@@ -5,6 +5,12 @@ All notable changes to `spark-paymos-connector` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [1.0.1] - 2027-01-01
+
+- fix(plugins): normalize LF contract SHA-256 across 38 plugins and dynamic POM JAR versions in 8 Java CIs
+
 ## [1.0.0] - 2026-12-20
 
 ### Added

@@ -15,11 +15,11 @@ from spark_paymos.signer import sign_request
 from spark_paymos.webhook import parse_webhook_event, verify_webhook_signature
 
 FIXTURE_PATH = Path(__file__).resolve().parent / "fixtures" / "contract.json"
-EXPECTED_CONTRACT_SHA256 = "1b9634a0455c6af096d8baf744bf6e39b2eccb28f59f14100f132d47e5906dee"
+EXPECTED_CONTRACT_SHA256 = "d1f162106fe7583f1843b197f37bc652bc36513d619b1eafef6dc38f5a7bf975"
 
 
 def _load_contract() -> dict[str, Any]:
-    raw = FIXTURE_PATH.read_bytes()
+    raw = FIXTURE_PATH.read_bytes().replace(b"\r\n", b"\n")
     assert hashlib.sha256(raw).hexdigest() == EXPECTED_CONTRACT_SHA256
     return json.loads(raw.decode("utf-8"))
 
